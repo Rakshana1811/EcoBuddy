@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoBuddy</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      .ecobuddy-container {
+        display: flex;
+        height: 100vh;
+        background: #20262e;
+        color: #fff;
+      }
+
+      .sidebar {
+        width: 250px;
+        background: #181d23;
+        padding: 24px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .sidebar-title {
+        font-size: 1.6rem;
+        margin-bottom: 32px;
+        color: #7ae582;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .sidebar-menu {
+        list-style: none;
+        width: 100%;
+        padding: 0;
+      }
+
+      .sidebar-menu li {
+        padding: 14px 0 14px 32px;
+        cursor: pointer;
+        color: #b0bbc6;
+        font-size: 1.1rem;
+        transition: background 0.15s;
+      }
+
+      .sidebar-menu li.active,
+      .sidebar-menu li:hover {
+        background: #232b35;
+        color: #7ae582;
+      }
+
+      .main-chat {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        background: #222943;
+        padding-top: 28px;
+      }
+
+      .chat-header {
+        color: #c7eadf;
+        font-size: 1rem;
+        margin-left: 22px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+      }
+
+      .eco-icon {
+        width: 16px;
+        height: 16px;
+        background: #7ae582;
+        border-radius: 50%;
+        margin-right: 10px;
+        display: inline-block;
+      }
+
+      .app-title {
+        font-weight: bold;
+      }
+
+      .chat-window {
+        flex: 1;
+        padding: 0 30px;
+        max-width: 700px;
+      }
+
+      .chat-message {
+        background: #30385a;
+        border-radius: 7px;
+        padding: 16px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 1.04rem;
+      }
+
+      .bot {
+        color: #7ae582;
+      }
+
+      .chat-input {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #1a1e2e;
+        margin: 0 30px 30px 30px;
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+
+      .chat-input input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: #eee;
+        font-size: 1.09rem;
+        outline: none;
+        padding: 6px;
+      }
+
+      .chat-input button {
+        background: #7ae582;
+        color: #222943;
+        border: none;
+        border-radius: 5px;
+        padding: 8px 20px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.14s;
+      }
+
+      .chat-input button:hover {
+        background: #65c76e;
+      }
+
+      /* Signup Modal */
+      .signup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(20, 28, 38, 0.84);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+      }
+
+      .signup-modal {
+        background: #242c3c;
+        border-radius: 12px;
+        padding: 38px 36px;
+        box-shadow: 0 4px 32px 4px #191d238e;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 350px;
+        position: relative;
+        color: #fff;
+      }
+
+      .signup-lang {
+        position: absolute;
+        right: 28px;
+        top: 24px;
+      }
+
+      .signup-lang select {
+        background: none;
+        color: #fff;
+        border: none;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .signup-header {
+        font-size: 1.7rem;
+        font-weight: bold;
+        color: #7ae582;
+        text-align: center;
+      }
+
+      .signup-desc {
+        color: #b4c6d1;
+        font-size: 1.09rem;
+        text-align: center;
+        margin-bottom: 30px;
+        margin-top: 2px;
+      }
+
+      .signup-modal input {
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border-radius: 7px;
+        border: none;
+        background: #313548;
+        color: #fff;
+        font-size: 1.09rem;
+        outline: none;
+      }
+
+      .signup-btn {
+        background: #7ae582;
+        color: #242c3c;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 0;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: background 0.16s;
+      }
+
+      .signup-btn:hover {
+        background: #63c878;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Signup Screen -->
+    <div id="signup" class="signup-overlay">
+      <div class="signup-modal">
+        <div class="signup-lang">
+          <select>
+            <option>English</option>
+          </select>
+        </div>
+        <div class="signup-header">Welcome to EcoBuddy</div>
+        <div class="signup-desc">Your personal sustainability assistant.</div>
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Email Address" required />
+        <input type="password" id="password" placeholder="Password" required />
+        <button class="signup-btn" id="start-btn">Start My Eco Journey</button>
+      </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div id="chat" class="ecobuddy-container hidden">
+      <aside class="sidebar">
+        <div class="sidebar-title">EcoBuddy</div>
+        <ul class="sidebar-menu">
+          <li class="active">Chat</li>
+          <li>Community Challenges</li>
+          <li>Leaderboard</li>
+          <li>Daily Eco Tip</li>
+        </ul>
+      </aside>
+      <main class="main-chat">
+        <div class="chat-header">
+          <span class="eco-icon"></span>
+          <span class="app-title"
+            >EcoBuddy - AI Chatbot for Sustainable Living</span
+          >
+        </div>
+        <div class="chat-window">
+          <div class="chat-message">
+            <span class="bot">🤖</span>
+            <span
+              >Here's your daily tip: Unplug your 'ghost electronics' (chargers,
+              small appliances) today—feel the silent victory of saving watts
+              and warming the planet less.</span
+            >
+          </div>
+          <div class="chat-message">
+            <span class="bot">🤖</span>
+            <span
+              >Hello nimit! I'm EcoBuddy. How can I help you live a greener life
+              today?</span
+            >
+          </div>
+        </div>
+        <div class="chat-input">
+          <input
+            type="text"
+            placeholder="Ask an eco-question or describe an item..."
+          />
+          <button>Send</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- JavaScript for Interaction -->
+    <script>
+      const startBtn = document.getElementById("start-btn");
+      const signup = document.getElementById("signup");
+      const chat = document.getElementById("chat");
+
+      startBtn.addEventListener("click", () => {
+        signup.classList.add("hidden");
+        chat.classList.remove("hidden");
+      });
+    </script>
+  </body>
+</html>
